@@ -1,0 +1,50 @@
+﻿@page
+@model TaskManagementApp.Pages.ToDoTasks.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ToDoTask</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ToDoTask.Id" />
+            <div class="form-group">
+                <label asp-for="ToDoTask.Title" class="control-label"></label>
+                <input asp-for="ToDoTask.Title" class="form-control" />
+                <span asp-validation-for="ToDoTask.Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ToDoTask.Description" class="control-label"></label>
+                <input asp-for="ToDoTask.Description" class="form-control" />
+                <span asp-validation-for="ToDoTask.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ToDoTask.Status" class="control-label"></label>
+                <input asp-for="ToDoTask.Status" class="form-control" />
+                <span asp-validation-for="ToDoTask.Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ToDoTask.ExpirationDate" class="control-label"></label>
+                <input asp-for="ToDoTask.ExpirationDate" class="form-control" />
+                <span asp-validation-for="ToDoTask.ExpirationDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
