@@ -19,8 +19,6 @@ namespace TaskManagementApp.Pages.ToDoTasks
             _context = context;
         }
 
-        //public SelectList statusList { get; set; } = new SelectList(new string[] { "a", "b", "c" });
-
         public IActionResult OnGet()
         {
             return Page();
